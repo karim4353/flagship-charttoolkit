@@ -1,0 +1,3 @@
+add_library(chart_renderer STATIC src/svg_writer.cpp)
+target_include_directories(chart_renderer PUBLIC include)
+target_compile_features(chart_renderer PUBLIC cxx_std_17)

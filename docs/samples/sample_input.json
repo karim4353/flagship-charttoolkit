@@ -1,0 +1,22 @@
+{
+  "title": "Sample Sales Q1",
+  "labels": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May"
+  ],
+  "series": [
+    {
+      "name": "Revenue",
+      "vals": [
+        120,
+        200,
+        150,
+        80,
+        170
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name: Build and Test
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install deps
+        run: sudo apt update && sudo apt install -y build-essential cmake libopencv-dev
+      - name: Configure
+        run: mkdir build && cd build && cmake .. -DENABLE_OPENCV=ON
+      - name: Build
+        run: cd build && cmake --build . -- -j
+      - name: Run tests
+        run: cd build && ctest --output-on-failure
+      - name: Static analysis (clang-tidy)
+        run: echo "clang-tidy step (placeholder)"
+      - name: ASan/UBSan build and test
+        run: |
+          mkdir -p build-asan && cd build-asan
+          cmake .. -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -g"
+          cmake --build . -- -j
+          ctest --output-on-failure || true

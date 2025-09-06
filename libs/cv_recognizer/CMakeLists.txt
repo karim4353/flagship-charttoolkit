@@ -1,0 +1,6 @@
+add_library(cv_recognizer STATIC src/recognizer.cpp)
+target_include_directories(cv_recognizer PUBLIC include)
+target_compile_features(cv_recognizer PUBLIC cxx_std_17)
+if(OpenCV_FOUND)
+  target_link_libraries(cv_recognizer PUBLIC ${OpenCV_LIBS})
+endif()
